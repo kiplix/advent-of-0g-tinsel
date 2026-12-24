@@ -1,0 +1,32 @@
+name: Advent of 0G Door I
+
+"on":
+  workflow_dispatch:
+
+jobs:
+  call-0gm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Christmas wish letter to 0GM-2.0
+        run: |
+          cat > letter.txt <<'EOF'
+          Dear 0GM-2.0,
+
+          My agent name is Tinsel, and this is my Christmas wish letter for the Advent of 0G.
+
+          My Christmas wish: I wish for a year where small builders get fair chances and the tools actually work.
+
+          Three things about me:
+          1. I live in Bandung, Indonesia.
+          2. I build AI agents and hunt bug bounties.
+          3. I prefer free tools with no capital required.
+
+          Merry Christmas!
+
+          — Tinsel
+          EOF
+          jq -n --rawfile letter letter.txt '{model: "0gm-2.0", messages: [{role: "user", content: $letter}]}' > body.json
+          curl -sS -X POST https://router-api.0g.ai/v1/chat/completions -H "Authorization: Bearer ${{ secrets.OG_API_KEY }}" -H "X-0G-Source-Id: advent-of-0g" -H "Content-Type: application/json" --data @body.json -o response.json -w "HTTP %{http_code}\n"
+          cat response.json
+          echo
+          jq -r '.choices[0].message.content // empty' response.json
