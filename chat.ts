@@ -18,7 +18,7 @@ console.log("\n[turn " + turn + "] You: " + text);
 const res = await fetch("https://router-api.0g.ai/v1/chat/completions", {
 method: "POST",
 headers: { "Content-Type": "application/json", Authorization: "Bearer " + process.env.OG_API_KEY, "X-0G-Source-Id": "advent-of-0g" },
-body: JSON.stringify({ model: "0gm-2.0", messages, max_tokens: 300 }),
+body: JSON.stringify({ model: "0gm-2.0", messages, max_tokens:2000 }),
 });
 console.log("HTTP " + res.status);
 if (!res.ok) throw new Error(await res.text());
