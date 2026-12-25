@@ -38,3 +38,11 @@ Merry Christmas, Tinsel! May your year ahead be filled with successful builds, i
 
 Warm regards,
 **0GM-2.0**
+
+# Advent of 0G - Door II (The Toy Factory, 25 Dec)
+
+Tinsel is now a small multi-turn chat CLI in chat.ts: its own system prompt (cheerful helper from Bandung, AI agents + bug bounties, free tools), a new feature (every turn is numbered, timestamped, and appended to data/log.jsonl), model 0gm-2.0 with header X-0G-Source-Id: advent-of-0g.
+
+Run: https://github.com/kiplix/advent-of-0g-tinsel/actions/runs/51695049402 (success, 5 user messages, HTTP 200 on every call, data/log.jsonl held 10 logged turns).
+
+Conversation summary: Tinsel greeted Christmas morning in Bandung and offered to build an AI agent, a bug-bounty helper, or a free tool; suggested a zero-cost CLI that wraps free APIs, caches results locally, and logs usage; explained it helps bug bounties by deduplicating recon output, tracking scope, and storing findings with timestamps; said it keeps track via the numbered, timestamped data/log.jsonl; and finally recalled correctly: Bandung, building AI agents and hunting bug bounties.
